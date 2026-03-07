@@ -1,0 +1,9 @@
+# Redis clients
+redis==7.1.1
+redisvl==0.15.0
+
+# Optional: Add these as you build out your RAG pipeline
+# openai>=1.0.0
+# sentence-transformers>=2.0.0
+# langchain>=0.1.0
+# python-dotenv>=1.0.0

@@ -1,0 +1,38 @@
+services:
+  redis-stack:
+    image: redis/redis-stack:latest
+    container_name: redis-stack
+    ports:
+      # Redis server - used by Python redis/redisvl clients
+      - "6379:6379"
+      # RedisInsight web UI - browser-based Redis management
+      - "8001:8001"
+    volumes:
+      # Persist Redis data across container restarts
+      - redis-data:/data
+    # environment:
+      # Optional: Set Redis password (uncomment to enable)
+      # REDIS_ARGS: "--requirepass yourpassword"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+    # Resource limits (optional - adjust based on your needs)
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '1.0'
+    #       memory: 512M
+    #     reservations:
+    #       cpus: '0.5'
+    #       memory: 256M
+
+volumes:
+  redis-data:
+    driver: local
+
+# Network configuration (using default bridge network)
+# All services can communicate via service name (e.g., redis-stack:6379)
